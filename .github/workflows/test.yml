@@ -22,13 +22,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Cache Jena
+      - name: Restore Jena cache
         id: cache-jena
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: apache-jena-5.6.0
           key: jena-5.6.0
-          save-always: true
 
       - name: Download Jena
         if: steps.cache-jena.outputs.cache-hit != 'true'
@@ -46,6 +45,13 @@ jobs:
         env:
           SHACL_CLI: ${{ github.workspace }}/apache-jena-5.6.0/bin/shacl
           STRICT: '1'
+
+      - name: Save Jena cache
+        if: always() && steps.cache-jena.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: apache-jena-5.6.0
+          key: jena-5.6.0
 
       - name: Upload analysis CSV
         if: always()
