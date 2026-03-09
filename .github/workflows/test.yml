@@ -11,17 +11,7 @@ jobs:
     timeout-minutes: 45
 
     steps:
-      - name: Checkout test repo
-        uses: actions/checkout@v4
-        with:
-          path: owl-aware-shacl-tests
-
-      - name: Checkout main library
-        uses: actions/checkout@v4
-        with:
-          repository: gorczyca/owl-aware-shacl
-          token: ${{ secrets.PAT }}
-          path: owl-aware-shacl
+      - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
@@ -47,12 +37,12 @@ jobs:
           tar xzf apache-jena-5.6.0.tar.gz
 
       - name: Install dependencies
-        run: npm install
-        working-directory: owl-aware-shacl-tests
+        run: |
+          git config --global url."https://${{ secrets.PAT }}@github.com/".insteadOf "https://github.com/"
+          npm install
 
       - name: Run tests
         run: npm test
-        working-directory: owl-aware-shacl-tests
         env:
           SHACL_CLI: ${{ github.workspace }}/apache-jena-5.6.0/bin/shacl
           STRICT: '1'
@@ -62,4 +52,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: analysis
-          path: owl-aware-shacl-tests/artifacts/analysis.csv
+          path: artifacts/analysis.csv

@@ -19,7 +19,7 @@
     "n3": "^1.26.0",
     "node-fetch": "^3.3.2",
     "rdflib": "^2.2.37",
-    "owl-aware-shacl": "file:../owl-aware-shacl"
+    "owl-aware-shacl": "github:gorczyca/owl-aware-shacl"
   },
   "jest": {
     "roots": [
@@ -29,9 +29,6 @@
       "<rootDir>/*.test.js"
     ],
     "transform": {},
-    "moduleNameMapper": {
-      "^owl-aware-shacl/rewrite$": "<rootDir>/../owl-aware-shacl/src/shacl-utils/rewrite.js"
-    },
     "cacheDirectory": "<rootDir>/.jest-cache",
     "testEnvironmentOptions": {
       "tmpdir": "<rootDir>/.tmp"
