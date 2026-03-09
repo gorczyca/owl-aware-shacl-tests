@@ -1,0 +1,68 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+:C0 a owl:Class .
+:C1 a owl:Class .
+:C2 a owl:Class .
+:C3 a owl:Class .
+:C4 a owl:Class .
+:C5 a owl:Class .
+:C6 a owl:Class .
+:C7 a owl:Class .
+:C8 a owl:Class .
+:C9 a owl:Class .
+:C10 a owl:Class .
+
+:r0 a owl:ObjectProperty .
+:r1 a owl:ObjectProperty .
+:r2 a owl:ObjectProperty .
+:r3 a owl:ObjectProperty .
+:r4 a owl:ObjectProperty .
+
+:a0 a owl:NamedIndividual .
+:a1 a owl:NamedIndividual .
+:a2 a owl:NamedIndividual .
+:a3 a owl:NamedIndividual .
+
+# GCIs
+# ∃r3.C0 ⊑ C1
+[ a owl:Restriction ; owl:onProperty :r3 ; owl:someValuesFrom :C0 ] rdfs:subClassOf :C1 .
+# ∃r4.{a3} ⊑ C6
+[ a owl:Restriction ; owl:onProperty :r4 ; owl:someValuesFrom [ owl:oneOf ( :a3 ) ] ] rdfs:subClassOf :C6 .
+# C6 ⊓ C4 ⊑ C9
+[ owl:intersectionOf ( :C6 :C4 ) ] rdfs:subClassOf :C9 .
+# ∃r2.{a2} ⊑ C7
+[ a owl:Restriction ; owl:onProperty :r2 ; owl:someValuesFrom [ owl:oneOf ( :a2 ) ] ] rdfs:subClassOf :C7 .
+# ∃r2.C0 ⊓ C0 ⊑ C3
+[ owl:intersectionOf ( [ a owl:Restriction ; owl:onProperty :r2 ; owl:someValuesFrom :C0 ] :C0 ) ] rdfs:subClassOf :C3 .
+# C1 ⊓ ∃r2.C1 ⊑ C5
+[ owl:intersectionOf ( :C1 [ a owl:Restriction ; owl:onProperty :r2 ; owl:someValuesFrom :C1 ] ) ] rdfs:subClassOf :C5 .
+# C0 ⊑ C8
+:C0 rdfs:subClassOf :C8 .
+# ∃r2.{a0} ⊑ C0
+[ a owl:Restriction ; owl:onProperty :r2 ; owl:someValuesFrom [ owl:oneOf ( :a0 ) ] ] rdfs:subClassOf :C0 .
+# C5 ⊓ C3 ⊑ C6
+[ owl:intersectionOf ( :C5 :C3 ) ] rdfs:subClassOf :C6 .
+# ∃r0.{a3} ⊓ C6 ⊑ C10
+[ owl:intersectionOf ( [ a owl:Restriction ; owl:onProperty :r0 ; owl:someValuesFrom [ owl:oneOf ( :a3 ) ] ] :C6 ) ] rdfs:subClassOf :C10 .
+
+# Domains
+# Domain: ∃r3.⊤ ⊑ C3
+:r3 rdfs:domain :C3 .
+# Domain: ∃r1.⊤ ⊑ C6
+:r1 rdfs:domain :C6 .
+
+# Ranges
+# Range: ∃r2⁻.⊤ ⊑ C6
+:r2 rdfs:range :C6 .
+# Range: ∃r3⁻.⊤ ⊑ C4
+:r3 rdfs:range :C4 .
+
+# Role chains
+
+# Role inclusions
+# Role inclusion: r1 ⊑ r2
+:r1 rdfs:subPropertyOf :r2 .

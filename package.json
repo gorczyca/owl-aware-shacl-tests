@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "STRICT=1 node --experimental-vm-modules node_modules/.bin/jest --runInBand --detectOpenHandles",
-    "test:jena": "SHACL_CLI=/home/piotr/Dresden/shacl-validators/apache-jena-5.6.0/bin/shacl npm run test"
+    "test:jena": "SHACL_CLI=/home/piotr/Dresden/shacl-validators/apache-jena-5.6.0/bin/shacl npm run test",
+    "use-local": "npm install owl-aware-shacl@file:../owl-aware-shacl",
+    "use-remote": "npm install owl-aware-shacl@github:gorczyca/owl-aware-shacl"
   },
   "keywords": [],
   "author": "",
@@ -17,11 +19,14 @@
     "n3": "^1.26.0",
     "node-fetch": "^3.3.2",
     "rdflib": "^2.2.37",
-    "owl-aware-shacl": "github:gorczyca/owl-aware-shacl"
+    "owl-aware-shacl": "file:../owl-aware-shacl"
   },
   "jest": {
     "roots": [
-      "<rootDir>/__tests__/test"
+      "<rootDir>"
+    ],
+    "testMatch": [
+      "<rootDir>/*.test.js"
     ],
     "transform": {},
     "cacheDirectory": "<rootDir>/.jest-cache",

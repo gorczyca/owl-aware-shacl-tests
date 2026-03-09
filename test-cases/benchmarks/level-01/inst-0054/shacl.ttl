@@ -1,0 +1,19 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+:Shape0 a sh:NodeShape ;
+  sh:targetSubjectsOf :r1 ;
+  sh:property [
+    sh:path :r0 ;
+    sh:minCount 1
+  ] .
+
+:Shape1 a sh:NodeShape ;
+  sh:targetSubjectsOf :r1 ;
+  sh:property [
+    sh:path :r0 ;
+    sh:minCount 1
+  ] .

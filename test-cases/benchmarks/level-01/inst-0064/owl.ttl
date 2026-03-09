@@ -1,0 +1,44 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+:C0 a owl:Class .
+:C1 a owl:Class .
+:C2 a owl:Class .
+:C3 a owl:Class .
+
+:r0 a owl:ObjectProperty .
+:r1 a owl:ObjectProperty .
+
+:a0 a owl:NamedIndividual .
+:a1 a owl:NamedIndividual .
+
+# GCIs
+# ∃r0.C0 ⊓ C0 ⊑ C2
+[ owl:intersectionOf ( [ a owl:Restriction ; owl:onProperty :r0 ; owl:someValuesFrom :C0 ] :C0 ) ] rdfs:subClassOf :C2 .
+# C0 ⊑ C1
+:C0 rdfs:subClassOf :C1 .
+# ∃r1.C0 ⊑ C3
+[ a owl:Restriction ; owl:onProperty :r1 ; owl:someValuesFrom :C0 ] rdfs:subClassOf :C3 .
+# ∃r1.C0 ⊑ C3
+[ a owl:Restriction ; owl:onProperty :r1 ; owl:someValuesFrom :C0 ] rdfs:subClassOf :C3 .
+
+# Domains
+# Domain: ∃r0.⊤ ⊑ C0
+:r0 rdfs:domain :C0 .
+# Domain: ∃r1.⊤ ⊑ C0
+:r1 rdfs:domain :C0 .
+
+# Ranges
+# Range: ∃r0⁻.⊤ ⊑ C2
+:r0 rdfs:range :C2 .
+# Range: ∃r1⁻.⊤ ⊑ C0
+:r1 rdfs:range :C0 .
+
+# Role chains
+
+# Role inclusions
+# Role inclusion: r0 ⊑ r1
+:r0 rdfs:subPropertyOf :r1 .
