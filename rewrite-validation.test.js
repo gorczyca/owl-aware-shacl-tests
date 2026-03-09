@@ -130,7 +130,7 @@ describe('Target rewriting validation', () => {
                     // 2. Rewriting
                     const rewrittenPath = path.join(RESULTS, `${caseName}.rewritten.ttl`)
                     const t2 = performance.now()
-                    rewrite(owlPath, shaclPath, rewrittenPath)
+                    rewrite(owlPath, shaclPath, rewrittenPath, { prettify: false })
                     const tRewrite = (performance.now() - t2) / 1000
 
                     // 3. SHACL on rewritten shapes
