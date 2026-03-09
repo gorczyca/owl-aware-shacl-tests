@@ -6,7 +6,7 @@ import { execSync } from 'child_process'
 import { describe, test, expect } from '@jest/globals'
 // import {  } from 'child_process'
 
-import { rewrite } from '../owl-aware-shacl/src/shacl-utils/rewrite.js'
+import { rewrite } from 'owl-aware-shacl/rewrite'
 import { cases } from './cases'
 
 
