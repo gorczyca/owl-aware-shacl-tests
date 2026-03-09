@@ -1,0 +1,23 @@
+@prefix : <https://w3id.org/rewriting-base#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+
+# :A1 -> :B1 .
+:A1 rdfs:subClassOf :B1 .
+# :A2 -> :B2 .
+:A2 rdfs:subClassOf :B2 .
+# :B1 and :B2 -> :D
+[] a owl:Class ;
+   owl:intersectionOf ( :B1 :B2 ) ;
+   rdfs:subClassOf :D .
+
+:r a owl:ObjectProperty. 
+ 
+:A1 a owl:Class .
+:A2 a owl:Class .
+:B1 a owl:Class .
+:B1 a owl:Class .
+:D a owl:Class .

@@ -1,0 +1,49 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+# Example 2 in the paper
+# \exists p.A -> B
+# q -> p
+:p a owl:ObjectProperty .
+:p1 a owl:ObjectProperty .
+:q a owl:ObjectProperty .
+:r a owl:ObjectProperty .
+
+:p owl:propertyChainAxiom ( :p1 :p ).
+
+
+:q rdfs:subPropertyOf :p .
+:r rdfs:subPropertyOf :p .
+
+[ rdf:type owl:Restriction ;
+    owl:onProperty :p ;
+    owl:someValuesFrom :A 
+] rdfs:subClassOf :B .
+
+:C rdfs:subClassOf :B .
+
+[] a owl:Class ;
+   owl:intersectionOf ( :A :C ) ;
+   rdfs:subClassOf :B .
+
+[owl:oneOf (:a)] rdfs:subClassOf :A .
+
+[ rdf:type owl:Restriction ;
+    owl:onProperty :p;
+    owl:someValuesFrom [ owl:oneOf ( :b ) ] ;
+] rdfs:subClassOf :B .
+
+:p rdfs:domain :B .
+:p rdfs:range :B .
+
+:a a owl:NamedIndividual .
+:b a owl:NamedIndividual .
+
+:A a owl:Class .
+:B a owl:Class .
+:C a owl:Class .
+
+

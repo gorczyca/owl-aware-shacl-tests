@@ -1,0 +1,35 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+# simple GCI 
+# p2 -> p3
+# p1 - p2 -> p2
+
+# :p2 a owl:ObjectProperty .
+# :p3 a owl:ObjectProperty .
+
+:p a owl:ObjectProperty .
+:p1 a owl:ObjectProperty .
+
+:p rdfs:subPropertyOf :p1.
+:p owl:propertyChainAxiom ( :p1 :p ).
+
+# (p*)
+# (p1|p)*p
+
+# :p owl:propertyChainAxiom ( :p2 :p ).
+# :p owl:propertyChainAxiom ( :p3 :p ).
+
+# \exists p.T -> D
+
+#  S_D
+#   sh:or ( [ sh:class :D ] [ sh:path ( sh:zeroOrMore p1 p ) ] )
+
+
+#  p0 o p \sqsubseteq p
+#  p1 o p \sqsubseteq p
+
+# (p0 | p1) * o p

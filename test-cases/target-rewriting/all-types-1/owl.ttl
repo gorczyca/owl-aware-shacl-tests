@@ -1,0 +1,92 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+# ---------------
+# Declarations
+# ---------------
+
+# Named individuals
+:i1 rdf:type owl:NamedIndividual .
+:i2 rdf:type owl:NamedIndividual .
+:i3 rdf:type owl:NamedIndividual .
+:i4 rdf:type owl:NamedIndividual .
+
+# Classes
+:C1 a owl:Class .
+:C2 a owl:Class .
+:C3 a owl:Class .
+
+# owl:Thing a owl:Class .
+
+# Object properties
+:r1 a owl:ObjectProperty .
+:r2 a owl:ObjectProperty .
+:r3 a owl:ObjectProperty .
+:r4 a owl:ObjectProperty .
+
+# ---------------
+# Ontology Axioms
+# ---------------
+
+# Class Inclusion
+:C2 rdfs:subClassOf :C3 .
+
+# ∃r1​.⊤ ⊓ ∃r2​.⊤ ⊑ C1​
+[ owl:intersectionOf ( [ owl:onProperty :r1 ;
+                        #  owl:someValuesFrom owl:Thing
+                         owl:someValuesFrom owl:Thing
+                       ]
+                       [ owl:onProperty :r2 ;
+                        #  owl:someValuesFrom owl:Thing
+                         owl:someValuesFrom owl:Thing
+                       ]
+                     ) ;
+                ]                     
+  rdfs:subClassOf :C1 .
+
+# ∃r1​.{i1} ⊓ ∃r2​.{i2} ⊑ ∃r3.{i3}
+[ owl:intersectionOf ( [ owl:onProperty :r1 ;
+                         owl:someValuesFrom [ owl:oneOf ( :i1 ) ]
+                       ]
+                       [ owl:onProperty :r2 ;
+                         owl:someValuesFrom [ owl:oneOf ( :i2 ) ]
+                       ]
+                     ) ;
+                ]                     
+  rdfs:subClassOf [ owl:onProperty :r3 ;
+                    owl:someValuesFrom [ owl:oneOf ( :i3 ) ]
+] .
+
+# ∃r1​.{i1} ⊓ ∃r4.{i4} ⊑ ∃r3.{i3}
+[ owl:intersectionOf ( [ owl:onProperty :r1 ;
+                         owl:someValuesFrom [ owl:oneOf ( :i1 ) ]
+                       ]
+                       [ owl:onProperty :r4 ;
+                         owl:someValuesFrom [ owl:oneOf ( :i4 ) ]
+                       ]
+                     ) ;
+                ]                     
+  rdfs:subClassOf [ owl:onProperty :r3 ;
+                    owl:someValuesFrom [ owl:oneOf ( :i3 ) ]
+] .
+
+# Domain
+:r2 rdfs:domain :C2.
+
+# Range
+:r1 rdfs:range :C1.
+
+# ---------------
+# RBox
+# ---------------
+
+# Property Inclusion
+:r2 rdfs:subPropertyOf :r3.
+
+# Property Role Chain r1 o r2 -> r2
+:r2 owl:propertyChainAxiom ( :r1 :r2 ) .
+
+

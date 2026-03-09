@@ -1,0 +1,62 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rew: <https://w3id.org/rewriting-base#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#  "naive" rewriting
+#  rewriting for all classes
+rew:S_A1 a sh:NodeShape ;
+    sh:node [ sh:or ( [ sh:not [ sh:class rew:A1 ] ] rew:S_B1 ) ] ; 
+    sh:targetClass rew:A1 .
+
+rew:S_A2 a sh:NodeShape ;
+    sh:node [ sh:or ( [ sh:not [ sh:class rew:A2 ] ] rew:S_B2 ) ] ; 
+    sh:targetClass rew:A2 .
+
+#
+rew:S_B1 a sh:NodeShape ;
+    sh:node [ sh:or ( [ sh:not [ sh:class rew:B1 ] ] ) ] ; 
+    sh:targetClass rew:B1 . 
+
+rew:S_B2 a sh:NodeShape ;
+    sh:node [ sh:or ( [ sh:not [ sh:class rew:B2 ] ] ) ] ; 
+    sh:targetClass rew:B2 . 
+    
+# 
+rew:S_B1_and_B2 a sh:NodeShape ;
+    sh:node [ sh:or ( [ sh:not [ sh:and ( [ sh:class rew:B1 ] [ sh:class rew:B2 ] ) ] ] rew:S_D ) ] ; 
+    sh:targetClass rew:B1 . 
+
+
+
+
+rew:A_CLASS_A_target_shape a sh:NodeShape ;
+    sh:node [ sh:or ( [ sh:not [ sh:class rew:A ] ] rew:A_CLASS_A_target_shape_output ) ] ;
+    sh:targetClass rew:A .
+
+rew:A_CLASS_A_target_shape_output sh:node rew:B_CLASS_B_target_shape_output .
+
+rew:B_CLASS_B_target_shape_output sh:node rew:Shape1 .
+
+rew:Shape1 a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path rew:r ] ;
+    sh:targetClass rew:B .
+
+
+
+
+:Shape1 a sh:NodeShape ;
+ sh:targetClass :D ;
+ sh:property [
+    sh:path :r ;
+    sh:minCount 1
+ ]
+.

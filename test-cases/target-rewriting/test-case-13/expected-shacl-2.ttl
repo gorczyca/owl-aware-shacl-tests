@@ -1,0 +1,61 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <https://w3id.org/rewriting-base#> .
+@prefix rew: <https://w3id.org/rewriting-base#> .
+
+
+rew:S_B1_c a sh:NodeShape ;
+    # sh:class rew:B1 
+    sh:or ( [ sh:class rew:B1 ]  rew:S_A1_c ) .
+
+rew:S_B2_c a sh:NodeShape ;
+    # sh:class rew:B2 .
+    sh:or ( [ sh:class rew:B2 ]  rew:S_A2_c ) .
+
+
+rew:S_A1_c a sh:NodeShape ;
+    sh:class rew:A1 .
+
+rew:S_A2_c a sh:NodeShape ;
+    sh:class rew:A2 .
+
+
+rew:S_D a sh:NodeShape ;
+    sh:or (
+        [ sh:not [
+            sh:or (
+                [ sh:class rew:D ]
+                [ sh:and ( rew:S_B1_c rew:S_B2_c ) ]
+            )
+        ] ]
+        rew:Shape1
+    ) ;
+    sh:targetClass rew:A1, rew:A2, rew:B1, rew:B2, rew:D .
+
+rew:Shape1 a sh:NodeShape ;
+    sh:property [
+        sh:minCount 1 ;
+        sh:path rew:r
+    ] .
+
+# # # 
+
+
+
+
+#  "naive" rewriting
+#  rewriting for all classes
+
+# rew:S_B1 a sh:NodeShape ;
+#     sh:or ( [ sh:not [ sh:class rew:B1 ] ] rew:S_A1 ) .
+
+# rew:S_B2 a sh:NodeShape ;
+#     sh:or ( [ sh:not [ sh:class rew:B2 ] ] rew:S_A2 ) .
+
+# rew:S_A1 a sh:NodeShape ;
+#     sh:class rew:A1  .
+
+# rew:S_A2 a sh:NodeShape ;
+#     sh:class rew:A2  .

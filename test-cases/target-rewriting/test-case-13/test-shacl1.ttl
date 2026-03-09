@@ -1,0 +1,39 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rew: <https://w3id.org/rewriting-base#> .
+@prefix s: <http://www.w3.org/ns/shacl#> .
+@prefix sh1: <https://example.org/shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+s:Shape1 a s:NodeShape;
+    s:targetNode rew:SomeOtherShape ;
+    s:property [ 
+        s:minCount 1 ;
+        s:path rew:r ] 
+    .
+
+rew:SomeOtherShape a s:NodeShape ;
+    s:targetClass
+
+
+sh1:bn_AND_A_B_target_shape_output s:node rew:C_CLASS_C_target_shape_output .
+
+rew:C_CLASS_C_target_shape_output s:node rew:Shape1 .
+
+rew:Shape1 a s:NodeShape ;
+    s:property [ s:minCount 1 ;
+            s:path rew:r ] ;
+    s:targetClass rew:C .
+
+
+
+# 
+sh1:SA a s:NodeShape;
+    s:targetClass rew:A .
+
+sh1:SB a s:NodeShape;
+    s:targetClass rew:B .
+
+sh1:bn_AND_A_B_target_shape a s:NodeShape ;
+    s:node [ s:or ( [ s:not [ s:and ( [ s:node sh1:SA ] [ s:node sh1:SB ] ) ] ] sh1:bn_AND_A_B_target_shape_output ) ] ;
+    s:targetClass rew:A .

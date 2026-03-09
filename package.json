@@ -1,0 +1,32 @@
+{
+  "name": "owl-aware-shacl-tests",
+  "version": "1.0.0",
+  "description": "Test suite for owl-aware-shacl rewriting tool",
+  "type": "module",
+  "scripts": {
+    "test": "STRICT=1 node --experimental-vm-modules node_modules/.bin/jest --runInBand --detectOpenHandles",
+    "test:jena": "SHACL_CLI=/home/piotr/Dresden/shacl-validators/apache-jena-5.6.0/bin/shacl npm run test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.0.5"
+  },
+  "dependencies": {
+    "n3": "^1.26.0",
+    "node-fetch": "^3.3.2",
+    "rdflib": "^2.2.37",
+    "owl-aware-shacl": "github:gorczyca/owl-aware-shacl"
+  },
+  "jest": {
+    "roots": [
+      "<rootDir>/__tests__/test"
+    ],
+    "transform": {},
+    "cacheDirectory": "<rootDir>/.jest-cache",
+    "testEnvironmentOptions": {
+      "tmpdir": "<rootDir>/.tmp"
+    }
+  }
+}
