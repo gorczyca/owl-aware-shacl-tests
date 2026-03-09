@@ -42,6 +42,9 @@ jobs:
           wget -q https://archive.apache.org/dist/jena/binaries/apache-jena-5.6.0.tar.gz
           tar xzf apache-jena-5.6.0.tar.gz
 
+      - name: Install Python dependencies
+        run: pip install rdflib
+
       - name: Install dependencies
         run: npm install && npm install owl-aware-shacl@file:owl-aware-shacl
 
