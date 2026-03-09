@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 jobs:
@@ -38,6 +38,7 @@ jobs:
         with:
           path: apache-jena-5.6.0
           key: jena-5.6.0
+          save-always: true
 
       - name: Download Jena
         if: steps.cache-jena.outputs.cache-hit != 'true'
