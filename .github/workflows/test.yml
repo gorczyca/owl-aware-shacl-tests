@@ -37,9 +37,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          git config --global url."https://${{ secrets.PAT }}@github.com/".insteadOf "https://github.com/"
-          git config --global url."https://${{ secrets.PAT }}@github.com/".insteadOf "git@github.com:"
-          git config --global url."https://${{ secrets.PAT }}@github.com/".insteadOf "ssh://git@github.com/"
+          git config --global url."https://${{ secrets.SECRET_OWL_AWARE_SHACL }}@github.com/".insteadOf "https://github.com/"
+          git config --global url."https://${{ secrets.SECRET_OWL_AWARE_SHACL }}@github.com/".insteadOf "git@github.com:"
+          git config --global url."https://${{ secrets.SECRET_OWL_AWARE_SHACL }}@github.com/".insteadOf "ssh://git@github.com/"
           npm install
 
       - name: Run tests
