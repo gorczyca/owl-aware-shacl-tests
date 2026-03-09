@@ -19,7 +19,7 @@
     "n3": "^1.26.0",
     "node-fetch": "^3.3.2",
     "rdflib": "^2.2.37",
-    "owl-aware-shacl": "github:gorczyca/owl-aware-shacl"
+    "owl-aware-shacl": "file:../owl-aware-shacl"
   },
   "jest": {
     "roots": [
