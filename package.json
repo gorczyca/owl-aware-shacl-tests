@@ -29,6 +29,9 @@
       "<rootDir>/*.test.js"
     ],
     "transform": {},
+    "moduleNameMapper": {
+      "^owl-aware-shacl/rewrite$": "<rootDir>/../owl-aware-shacl/src/shacl-utils/rewrite.js"
+    },
     "cacheDirectory": "<rootDir>/.jest-cache",
     "testEnvironmentOptions": {
       "tmpdir": "<rootDir>/.tmp"
